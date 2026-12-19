@@ -1,6 +1,6 @@
 import sevaImage from '../assets/images/seva_sangini.png';
 import swasthyaImage from '../assets/images/swasthya_saathi.png';
-import foodImage from '../assets/images/indian_food_reco.png';
+import foodImage from '../assets/images/Indian_food_reco.png';
 import universeImage from '../assets/images/universe.png';
 export const projects = [
   {
