@@ -1,4 +1,5 @@
 // Everything about YOU lives here. Edit freely — the UI reads from this object.
+
 export const profile = {
   name: 'Tannu Rawat',
   tagline: 'Turning curiosity into things worth clicking.',

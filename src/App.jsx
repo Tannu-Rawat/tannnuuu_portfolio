@@ -4,6 +4,8 @@ import Loader from './components/Loader.jsx';
 import BookCover from './components/BookCover.jsx';
 import Book from './components/Book.jsx';
 import Jukebox from './components/Jukebox.jsx';
+import backgroundMusic from './assets/audio/Your_name.mp3';
+
 
 import { profile } from './data/profile.js';
 import { experiences } from './data/experiences.js';
@@ -63,18 +65,19 @@ export default function App() {
   /* =====================================================
      BUILD ALL PAGES
   ===================================================== */
+
   const flatPages = useMemo(
-  () =>
-    buildFlatPages({
-      experiences,
-      techStack,
-      projects,
-      achievements,
-      extracurriculars,
-      experiencePageSize: isMobile ? 1 : 2,
-    }),
-  [isMobile]
-);
+    () =>
+      buildFlatPages({
+        experiences,
+        techStack,
+        projects,
+        achievements,
+        extracurriculars,
+      }),
+    []
+  );
+
 
   /* =====================================================
      DESKTOP SPREADS
@@ -303,7 +306,7 @@ export default function App() {
             />
           )}
 
-          <Jukebox music={profile.music} />
+          <Jukebox music={{ src: backgroundMusic }} />
         </div>
       )}
     </AnimatePresence>
