@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import Doodle from "./Doodle.jsx";
 import StickerObject from "./StickerObject.jsx";
+import FloralBorder from "./FloralBorder.jsx";
+import myPhoto from "../assets/images/polo_paris.jpg";
+import Polaroid from "./Polaroid.jsx";
 
 export default function BookCover({
   profile,
@@ -11,6 +14,9 @@ export default function BookCover({
 
   return (
     <div className="desk-scene">
+      {/* Mobile-only stars on the desk */}
+      <div className="mobile-star-field" aria-hidden="true" />
+      
 
       {/* ================= HANDWRITTEN NOTES ================= */}
 
@@ -55,6 +61,7 @@ export default function BookCover({
           left: "-15%",
           rotate: "-2deg",
         }}
+        color="var(--pink)"
       />
 
       <Doodle
@@ -212,7 +219,7 @@ export default function BookCover({
       <StickerObject
   type="resume"
   className="cover-resume"
-  href="https://drive.google.com/file/d/XXXXXXXX/view"
+  href="https://drive.google.com/file/d/1hhCYiZK4bnfEhTnTzD3OETSDe04-FHNy/view?usp=sharing"
 />
 
        {/* Sticky notes */}
@@ -265,20 +272,19 @@ export default function BookCover({
       {/* ================= LITTLE POLAROID ================= */}
 
       <div className="desk-polaroid">
-        <div className="desk-polaroid__photo">
-          <span>
-            your
-            <br />
-            photo
-          </span>
-        </div>
 
-        <div className="desk-polaroid__caption">
-          hello ♡
-        </div>
+          <Polaroid
+          src={myPhoto}
+          caption="hello <3"
+          rotate={-6}
+          size="md"
+          />
       </div>
 
+      
 
+
+      
       {/* ================= BOOK ================= */}
 
       {isFront ? (
@@ -306,34 +312,23 @@ export default function BookCover({
         >
           <div className="book-cover__spine" />
 
+          {/* Hand-drawn floral border */}
+          <FloralBorder />
+
           <div className="book-cover__content">
 
-  <span className="book-cover__eyebrow">
-    PERSONAL NOTEBOOK
-  </span>
-
-  <div className="book-cover__title-decoration">
-    <span>✦</span>
-    <span>✦</span>
-  </div>
-
+          <div className="cover-name-wrap">
   <h1>{profile.name}</h1>
 
-  <div className="book-cover__underline" />
+</div>
 
-  <p className="book-cover__tagline">
-    {profile.tagline}
-  </p>
+  <div className="cover-subtitle">
+    another portfolio, ig?
+  </div>
 
   <span className="book-cover__hint">
-    open me? →
-            </span>
-            
-            <span className="cover-small-note">
-  ideas • code • coffee • repeat
-</span>
-            
-
+    open me!!!!! <span className="hint-arrow">⟶</span>
+  </span>
 
 </div>
         </motion.button>
@@ -354,19 +349,14 @@ export default function BookCover({
         >
           <div className="book-cover__spine" />
 
+          {/* Matching floral border on the back */}
+          <FloralBorder />
+
           <div className="book-cover__content">
+            
 
-            <span className="book-cover__tiny-label">
-              THE END
-            </span>
 
-            <h1>
-              Thank you for stopping by ♡
-            </h1>
-
-            <p className="book-cover__tagline">
-              see you around!
-            </p>
+            <h1>Thank you for stopping by ♡</h1>
 
             <button
               className="btn btn--ghost"
@@ -374,10 +364,10 @@ export default function BookCover({
             >
               read again ↻
             </button>
-
           </div>
         </motion.div>
       )}
+
 
     </div>
   );

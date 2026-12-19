@@ -74,56 +74,48 @@ export default function StickerObject({
     /* ================= HEADPHONES ================= */
 
     headphones: (
-      <svg viewBox="0 0 140 120" className="sticker-object__svg">
-        <path
-          d="M28 68 C28 25 112 25 112 68"
-          fill="none"
-          stroke="#3a2e26"
-          strokeWidth="10"
-          strokeLinecap="round"
-        />
+  <a
+    href="https://open.spotify.com/playlist/37i9dQZF1DX5y8xoSWyhcz"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="headphones-link"
+    aria-label="Open my Spotify playlist"
+  >
+    <svg viewBox="0 0 140 120" className="sticker-object__svg">
+      <path
+        d="M28 68 C28 25 112 25 112 68"
+        fill="none"
+        stroke="#3a2e26"
+        strokeWidth="10"
+        strokeLinecap="round"
+      />
 
-        <rect
-          x="20"
-          y="61"
-          width="25"
-          height="38"
-          rx="10"
-          fill="#e37f97"
-          stroke="#3a2e26"
-          strokeWidth="2"
-        />
+      <rect
+        x="20" y="61" width="25" height="38" rx="10"
+        fill="#e37f97"
+        stroke="#3a2e26"
+        strokeWidth="2"
+      />
 
-        <rect
-          x="95"
-          y="61"
-          width="25"
-          height="38"
-          rx="10"
-          fill="#e37f97"
-          stroke="#3a2e26"
-          strokeWidth="2"
-        />
+      <rect
+        x="95" y="61" width="25" height="38" rx="10"
+        fill="#e37f97"
+        stroke="#3a2e26"
+        strokeWidth="2"
+      />
 
-        <rect
-          x="25"
-          y="67"
-          width="15"
-          height="25"
-          rx="7"
-          fill="#f2b5c2"
-        />
+      <rect
+        x="25" y="67" width="15" height="25" rx="7"
+        fill="#f2b5c2"
+      />
 
-        <rect
-          x="100"
-          y="67"
-          width="15"
-          height="25"
-          rx="7"
-          fill="#f2b5c2"
-        />
-      </svg>
-    ),
+      <rect
+        x="100" y="67" width="15" height="25" rx="7"
+        fill="#f2b5c2"
+      />
+    </svg>
+  </a>
+),
 
 
     /* ================= CAMERA ================= */
@@ -676,7 +668,7 @@ export default function StickerObject({
   >
     {href ? (
       <a
-        href={href}
+        href={'https://drive.google.com/file/d/1hhCYiZK4bnfEhTnTzD3OETSDe04-FHNy/view?usp=sharing'}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open resume"

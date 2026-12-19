@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import Loader from './components/Loader.jsx';
 import BookCover from './components/BookCover.jsx';
 import Book from './components/Book.jsx';
 import Jukebox from './components/Jukebox.jsx';
@@ -45,6 +47,15 @@ export default function App() {
   const [index, setIndex] = useState(0);
 
   const [direction, setDirection] = useState(1);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const isMobile = useIsMobile();
 
@@ -52,19 +63,18 @@ export default function App() {
   /* =====================================================
      BUILD ALL PAGES
   ===================================================== */
-
   const flatPages = useMemo(
-    () =>
-      buildFlatPages({
-        experiences,
-        techStack,
-        projects,
-        achievements,
-        extracurriculars,
-      }),
-    []
-  );
-
+  () =>
+    buildFlatPages({
+      experiences,
+      techStack,
+      projects,
+      achievements,
+      extracurriculars,
+      experiencePageSize: isMobile ? 1 : 2,
+    }),
+  [isMobile]
+);
 
   /* =====================================================
      DESKTOP SPREADS
@@ -84,9 +94,9 @@ export default function App() {
     () =>
       isMobile
         ? flatPages.map((p) => ({
-            left: p,
-            right: null,
-          }))
+          left: p,
+          right: null,
+        }))
         : spreads,
     [isMobile, flatPages, spreads]
   );
@@ -179,24 +189,24 @@ export default function App() {
   ===================================================== */
 
   const getBookmarkTarget = (pageTypes) => {
-  const types = Array.isArray(pageTypes)
-    ? pageTypes
-    : [pageTypes];
+    const types = Array.isArray(pageTypes)
+      ? pageTypes
+      : [pageTypes];
 
-  const flatIndex = flatPages.findIndex(
-    (page) => types.includes(page?.type)
-  );
+    const flatIndex = flatPages.findIndex(
+      (page) => types.includes(page?.type)
+    );
 
-  if (flatIndex === -1) {
-    return null;
-  }
+    if (flatIndex === -1) {
+      return null;
+    }
 
-  if (isMobile) {
-    return flatIndex;
-  }
+    if (isMobile) {
+      return flatIndex;
+    }
 
-  return Math.floor(flatIndex / 2);
-};
+    return Math.floor(flatIndex / 2);
+  };
 
 
   /* =====================================================
@@ -204,31 +214,31 @@ export default function App() {
   ===================================================== */
 
   const bookmarkTargets = useMemo(() => {
-  return {
-    intro: getBookmarkTarget('intro-left'),
+    return {
+      intro: getBookmarkTarget('intro-left'),
 
-    work: getBookmarkTarget('experience-list'),
+      work: getBookmarkTarget('experience-list'),
 
-    skills: getBookmarkTarget('techstack-grid'),
+      skills: getBookmarkTarget('techstack-grid'),
 
-    projects: getBookmarkTarget('project-notes'),
+      projects: getBookmarkTarget('project-notes'),
 
-    wins: getBookmarkTarget('achievement-grid'),
+      wins: getBookmarkTarget('achievement-grid'),
 
-    // Works whether your pagination uses
-    // extracurricular-left or extracurricular-grid
-    life: getBookmarkTarget([
-      'extracurricular-left',
-      'extracurricular-grid',
-    ]),
+      // Works whether your pagination uses
+      // extracurricular-left or extracurricular-grid
+      life: getBookmarkTarget([
+        'extracurricular-left',
+        'extracurricular-grid',
+      ]),
 
-    // Works with either contact page
-    contact: getBookmarkTarget([
-      'contact-left',
-      'contact-right',
-    ]),
-  };
-}, [flatPages, isMobile]);
+      // Works with either contact page
+      contact: getBookmarkTarget([
+        'contact-left',
+        'contact-right',
+      ]),
+    };
+  }, [flatPages, isMobile]);
 
 
   /* =====================================================
@@ -246,53 +256,56 @@ export default function App() {
     setPhase('front');
   };
 
+  
+  const handleIndexChange = (nextIndex) => {
+    setIndex(nextIndex);
+  };
 
   /* =====================================================
      RENDER
   ===================================================== */
 
   return (
-    <div className="app-root">
+    <AnimatePresence mode="wait">
+      {isLoading ? (
+        <Loader key="loader" />
+      ) : (
+        <div className="app-root" key="portfolio">
+          {phase === 'front' && (
+            <BookCover
+              profile={profile}
+              onOpen={openBook}
+              side="front"
+            />
+          )}
 
-      {phase === 'front' && (
-        <BookCover
-          profile={profile}
-          onOpen={openBook}
-          side="front"
-        />
+          {phase === 'open' && (
+            <Book
+              units={units}
+              index={index}
+              onIndexChange={handleIndexChange}
+              direction={direction}
+              isMobile={isMobile}
+              profile={profile}
+              onPrev={prev}
+              onNext={next}
+              onJump={jumpTo}
+              onClose={closeBook}
+              bookmarkTargets={bookmarkTargets}
+            />
+          )}
+
+          {phase === 'back' && (
+            <BookCover
+              profile={profile}
+              onOpen={readAgain}
+              side="back"
+            />
+          )}
+
+          <Jukebox music={profile.music} />
+        </div>
       )}
-
-
-      {phase === 'open' && (
-        <Book
-          units={units}
-          index={index}
-          direction={direction}
-          isMobile={isMobile}
-          profile={profile}
-
-          onPrev={prev}
-          onNext={next}
-          onJump={jumpTo}
-
-          onClose={closeBook}
-
-          bookmarkTargets={bookmarkTargets}
-        />
-      )}
-
-
-      {phase === 'back' && (
-        <BookCover
-          profile={profile}
-          onOpen={readAgain}
-          side="back"
-        />
-      )}
-
-
-      <Jukebox music={profile.music} />
-
-    </div>
+    </AnimatePresence>
   );
 }

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 :root {
   --paper: #faf3e6;
   --paper-dark: #efe2c6;
@@ -11,7 +13,8 @@
   --sky: #6fa8c0;
   --lavender: #9c8bc4;
   --shadow: rgba(58, 46, 38, 0.25);
-  --font-hand: 'Caveat', 'Kalam', cursive;
+  --font-hand: 'Caveat', cursive;
+  --font-script: 'Allura', cursive;
   --font-body: 'Nunito Sans', system-ui, sans-serif;
 }
 
@@ -24,17 +27,17 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
 
-  background: #d9c9a3;
+  background: #3e2723;
 
   background-image:
     radial-gradient(circle at 20% 20%,
       rgba(255, 255, 255, 0.25),
       transparent 40%),
     repeating-linear-gradient(45deg,
-      rgba(0, 0, 0, 0.015) 0px,
-      rgba(0, 0, 0, 0.015) 2px,
-      transparent 2px,
-      transparent 6px);
+        rgba(35, 58, 62, 0.6) 0px,
+        rgba(35, 58, 62, 0.6) 2px,
+        transparent 2px,
+        transparent 6px);
 
   overflow-x: hidden;
 }
@@ -63,8 +66,12 @@ button { font-family: inherit; cursor: pointer; }
   justify-content: center;
 }
 
+/* ================= PINK PEONY BOOK COVER ================= */
+
 .book-cover {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
   width: min(58vw, 560px);
   height: min(78vh, 730px);
@@ -72,60 +79,76 @@ button { font-family: inherit; cursor: pointer; }
   border: none;
   border-radius: 14px;
 
-  background:
-    radial-gradient(circle at 20% 15%,
-      rgba(255, 255, 255, 0.12),
-      transparent 25%),
-    radial-gradient(circle at 80% 80%,
-      rgba(80, 50, 40, 0.06),
-      transparent 30%),
-    linear-gradient(145deg,
-      #f48672,
-      #ed7185);
+  background: linear-gradient(125deg,
+      #f9c4d2,
+      #ed91b2,
+      #f6b5c8,
+      #e98bac,
+      #fbd4df);
+background-size: 300% 300%;
+  animation: peony-gradient 12s ease-in-out infinite;
 
   box-shadow:
-    0 22px 45px rgba(58, 46, 38, 0.25),
-    0 5px 12px rgba(58, 46, 38, 0.12);
-
-  overflow: hidden;
+    0 22px 45px rgba(153, 68, 103, 0.22),
+    0 5px 12px rgba(153, 68, 103, 0.12);
 
   cursor: pointer;
 }
+@keyframes peony-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
 
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
 .book-cover::before {
   content: "";
-
   position: absolute;
-  inset: 18px;
-
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  border-radius: 10px;
-
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
 
-  transform: rotate(0.3deg);
-}
-.book-cover::after {
-  content: "";
-
-  position: absolute;
-  inset: 25px;
-
-  border: 1px dashed rgba(80, 55, 45, 0.18);
-  border-radius: 8px;
-
-  pointer-events: none;
-
-  transform: rotate(-0.2deg);
-}
-
-.book-cover--back {
   background:
-    linear-gradient(145deg,
-      #9b91cf,
-      #78a9c9);
+    radial-gradient(ellipse at 15% 15%,
+      rgba(255, 255, 255, 0.5),
+      transparent 38%),
+    radial-gradient(ellipse at 85% 85%,
+      rgba(183, 68, 116, 0.16),
+      transparent 40%);
+
+  animation: peony-glow 8s ease-in-out infinite alternate;
+}
+@keyframes peony-glow {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
+.book-cover::after {
+  content:none;
+}
+.book-cover--front,
+.book-cover--back {
+  background: linear-gradient(125deg,
+      #f9c4d2,
+      #ed91b2,
+      #f6b5c8,
+      #e98bac,
+      #fbd4df);
+
+  background-size: 300% 300%;
+  animation: peony-gradient 12s ease-in-out infinite;
+}
 .book-cover--back {
   display: flex;
   align-items: center;
@@ -138,6 +161,7 @@ button { font-family: inherit; cursor: pointer; }
 
   width: 100%;
   height: 100%;
+  padding: 40px;
 
   display: flex;
   flex-direction: column;
@@ -146,13 +170,19 @@ button { font-family: inherit; cursor: pointer; }
 
   text-align: center;
 }
-.book-cover--back h1 {
-  max-width: 90%;
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.1;
+.book-cover__content h1 {
+  font-family: var(--font-script);
+    font-size: clamp(3rem, 5.5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fffaf8;
+    text-shadow: 0 2px 8px rgba(126, 47, 77, 0.15);
 }
-.book-cover--back .book-cover__tagline {
-  margin-top: 14px;
+.book-cover__tagline {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: #fffaf8;
+  margin: 0 0 20px;
 }
 
 .book-cover__spine {
@@ -189,31 +219,38 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 50%;
 }
 
-.book-cover__content h1 {
-  font-family: var(--font-hand);
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  color: #fff;
-  margin: 0 0 8px;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-
-.book-cover__tagline {
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
-  color: rgba(255,255,255,0.92);
-  margin: 0 0 20px;
-}
-
 .book-cover__hint {
   display: inline-block;
   font-family: var(--font-hand);
   font-size: 1.2rem;
-  color: #fff;
-  background: rgba(0,0,0,0.15);
+  color: #fffaf8;
+
+  background: rgba(255, 255, 255, 0.17);
+  border: 1px solid rgba(255, 255, 255, 0.48);
   padding: 6px 16px;
   border-radius: 999px;
 }
+@media (max-width: 600px) {
+  .desk-scene {
+    height: 75vh;
+  }
 
+  .book-cover {
+    width: min(82vw, 420px);
+    height: min(68vh, 620px);
+  }
+
+  .book-cover--back .book-cover__content {
+    padding: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+
+  .book-cover,
+  .book-cover::before {
+    animation: none;
+  }
+}
 .book-cover__doodle-row { font-size: 1.5rem; margin-bottom: 20px; }
 
 .doodle-note {
@@ -297,6 +334,27 @@ button { font-family: inherit; cursor: pointer; }
   color: rgba(255, 255, 255, 0.72);
 
   white-space: nowrap;
+}
+.book-cover__floral-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Keep the book's text above the floral frame */
+.book-cover__content {
+  position: relative;
+  z-index: 5;
+}
+
+/* Keep the spine visible */
+.book-cover__spine {
+  z-index: 6;
 }
 
 /* ---------------- Buttons ---------------- */
@@ -571,7 +629,9 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 0 14px 14px 0;
 }
 
-.book-open--mobile .spread__page { border-radius: 14px;
+.book-open--mobile .spread__page { 
+  border-radius: 14px;
+}
 @media (max-width: 768px) {
 
     .book-page-stack,
@@ -589,7 +649,7 @@ button { font-family: inherit; cursor: pointer; }
       grid-template-columns: 1fr;
     }
 
-  } }
+  } 
 
 /* =========================================
    INNER BOOK SHADOW
@@ -657,7 +717,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-direction: column;
 
   /* space between individual tabs */
-  gap: 18px;
+  
 
   z-index: 2;
 
@@ -671,8 +731,8 @@ button { font-family: inherit; cursor: pointer; }
 
 .bookmarks--left {
   left: -35px;
-
-  align-items: flex-end;
+    align-items: flex-end;
+    gap: 100px;
 }
 
 
@@ -682,7 +742,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .bookmarks--right {
   right: -35px;
-
+  gap: 36px;
   align-items: flex-start;
 }
 
@@ -2790,7 +2850,7 @@ button { font-family: inherit; cursor: pointer; }
 .contact-form__title {
   font-family: var(--font-hand);
 
-  font-size: 1.1rem;
+  font-size: 1.5rem;
 
   color: var(--ink);
 
@@ -2818,7 +2878,7 @@ button { font-family: inherit; cursor: pointer; }
 
   font-family: var(--font-hand);
 
-  font-size: 0.78rem;
+  font-size: 1rem;
 
   color: var(--coral);
 }
@@ -2840,7 +2900,7 @@ button { font-family: inherit; cursor: pointer; }
 
   color: var(--ink);
 
-  font-size: 0.8rem;
+  font-size: 1rem;
 }
 
 
@@ -2909,7 +2969,7 @@ button { font-family: inherit; cursor: pointer; }
 
   font-family: var(--font-hand);
 
-  font-size: 0.8rem;
+  font-size: 1rem;
 
   cursor: pointer;
 
@@ -3013,7 +3073,8 @@ button { font-family: inherit; cursor: pointer; }
 
   overflow: hidden;
 
-  padding: 42px 45px;
+  padding: 30px 45px;
+  
 }
 
 
@@ -3031,7 +3092,7 @@ button { font-family: inherit; cursor: pointer; }
 
 
 .contact-right__top h2 {
-  margin: 5px 0 10px;
+  margin: 3px 0 5px;
 
   font-family: var(--font-hand);
 
@@ -3061,9 +3122,9 @@ button { font-family: inherit; cursor: pointer; }
 
   flex-direction: column;
 
-  gap: 12px;
+  gap: 9px;
 
-  margin-top: 25px;
+  margin-top: 12px;
 }
 
 
@@ -3181,7 +3242,7 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
 
   right: 42px;
-  bottom: 25px;
+  bottom: 10px;
 
   font-family: var(--font-hand);
 
@@ -3562,24 +3623,24 @@ button { font-family: inherit; cursor: pointer; }
 
 .desk-polaroid {
   position: absolute;
-
   left: -12%;
   bottom: 2%;
-
   width: 155px;
-
-  padding: 9px 9px 14px;
-
-  background: #fffaf0;
-
-  box-shadow:
-    0 7px 14px rgba(58, 46, 38, 0.16);
-
-  transform: rotate(6deg);
-
   z-index: 5;
+  transform: rotate(6deg);
 }
 
+/* Actual Polaroid frame */
+.desk-polaroid .polaroid {
+  width: 100%;
+  padding: 9px 9px 14px;
+  background: #fffaf0;
+  box-shadow: 0 7px 14px rgba(58, 46, 38, 0.16);
+  box-sizing: border-box;
+  transform: rotate(-6deg);
+}
+
+/* Tape */
 .desk-polaroid::before {
   content: "";
   position: absolute;
@@ -3589,35 +3650,33 @@ button { font-family: inherit; cursor: pointer; }
   height: 17px;
   background: rgba(239, 204, 151, 0.72);
   transform: rotate(-4deg);
+  z-index: 2;
 }
 
-.desk-polaroid__photo {
-  aspect-ratio: 1;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,.15) 0,
-      rgba(255,255,255,.15) 1px,
-      transparent 1px,
-      transparent 4px
-    ),
-    #d9c4af;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Photo */
+.desk-polaroid .polaroid__photo {
+  width: 100%;
+  height: 125px;
+  overflow: hidden;
+  background: #d9c4af;
+}
+
+.desk-polaroid .polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Caption */
+.desk-polaroid .polaroid__caption {
   text-align: center;
+  padding-top: 9px;
+  font-family: "Caveat", cursive;
+  font-size: 20px;
   color: #6f6258;
-  font-family: "Caveat", cursive;
-  font-size: 14px;
 }
 
-.desk-polaroid__caption {
-  padding-top: 5px;
-  font-family: "Caveat", cursive;
-  font-size: 16px;
-  color: var(--ink);
-  text-align: center;
-}
+
 
 
 /* =========================================
@@ -3625,11 +3684,12 @@ button { font-family: inherit; cursor: pointer; }
 ========================================= */
 
 .book-cover__tiny-label {
-  font-family: "Caveat", cursive;
-  font-size: 15px;
-  letter-spacing: 0.14em;
-  opacity: 0.55;
-  margin-bottom: 13px;
+  font-family: var(--font-hand);
+    color: #9b536c;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
 }
 
 .book-cover__content h1 {
@@ -3686,4 +3746,1280 @@ button { font-family: inherit; cursor: pointer; }
 }
 .spread__page {
   overflow: hidden;
+}
+
+/* Page-flip integration */
+.book-shell--flip {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.book-shell--flip .portfolio-flipbook {
+  z-index: 5;
+  margin: 0 auto;
+}
+
+.book-shell--flip .flip-leaf {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.book-shell--flip .spread__page {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.book-shell--flip .bookmarks {
+  z-index: 40;
+}
+
+.book-shell--flip .book-inner-shadow {
+  pointer-events: none;
+}
+
+/* =========================================================
+   BOOK FRAME — one fixed box that matches the flipbook exactly
+========================================================= */
+
+.book-open-scene {
+  width: auto;
+  max-width: none;
+}
+
+.book-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.book-frame--mobile {
+  width: 100%;
+}
+
+.book-frame .portfolio-flipbook {
+  position: relative !important;
+  z-index: 5;
+  /* pages sit above bookmarks */
+  margin: 0 auto;
+}
+
+.book-frame .flip-leaf,
+.book-frame .spread__page {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* page-edge stack lives behind everything */
+.book-frame .book-page-stack {
+  z-index: 1;
+}
+
+.book-frame .book-inner-shadow {
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* =========================================================
+   BOOKMARKS — tucked BEHIND the pages
+   z-index: above page stack (1), below flipbook (5)
+========================================================= */
+
+.book-frame .bookmarks {
+  z-index: 2;
+  top: 105px;
+}
+
+.bookmarks--left {
+  left: -30px;
+  align-items: flex-start;
+  gap: 52px;
+}
+
+.bookmarks--right {
+  right: -30px;
+  align-items: flex-start;
+}
+
+.bookmark {
+  width: 56px;
+  /* 30px visible + 26px hidden under page */
+  height: 88px;
+  box-shadow: 0 3px 7px rgba(58, 46, 38, 0.15);
+}
+
+/* outer edge rounded, text centred in the VISIBLE part */
+.bookmarks--left .bookmark {
+  border-radius: 10px 0 0 10px;
+  padding: 10px 26px 10px 0;
+  transform: translateX(0);
+}
+
+.bookmarks--right .bookmark {
+  border-radius: 0 10px 10px 0;
+  padding: 10px 0 10px 26px;
+  transform: translateX(0);
+}
+
+/* remove the old folded-corner triangles */
+.bookmarks--left .bookmark::after,
+.bookmarks--right .bookmark::after {
+  content: none;
+}
+
+/* hover: slide outward a little */
+.bookmarks--left .bookmark:hover {
+  transform: translateX(-6px);
+  box-shadow: 0 5px 12px rgba(58, 46, 38, 0.22);
+}
+
+.bookmarks--right .bookmark:hover {
+  transform: translateX(6px);
+  box-shadow: 0 5px 12px rgba(58, 46, 38, 0.22);
+}
+/* =========================================================
+   PAGE STACK: visible stepped page edges
+========================================================= */
+
+.book-frame .book-page-stack {
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.book-frame .book-page-stack--left {
+  left: 0;
+}
+
+.book-frame .book-page-stack--right {
+  right: 0;
+}
+
+.book-frame .book-page-stack span {
+  position: absolute;
+  width: 100%;
+  background: #fffaf0;
+  transform: none;
+  box-shadow: 0 2px 3px rgba(58, 46, 38, 0.10);
+}
+
+/* LEFT: each layer sits further out, and is a bit shorter */
+.book-frame .book-page-stack--left span {
+  border-left: 1px solid #d6c5a3;
+  border-radius: 10px 0 0 10px;
+}
+
+.book-frame .book-page-stack--left span:nth-child(1) {
+  left: -4px;
+  top: 2px;
+  bottom: 2px;
+  z-index: 4;
+}
+
+.book-frame .book-page-stack--left span:nth-child(2) {
+  left: -8px;
+  top: 4px;
+  bottom: 4px;
+  z-index: 3;
+  background: #f6ecd8;
+}
+
+.book-frame .book-page-stack--left span:nth-child(3) {
+  left: -12px;
+  top: 6px;
+  bottom: 6px;
+  z-index: 2;
+}
+
+.book-frame .book-page-stack--left span:nth-child(4) {
+  left: -16px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 1;
+  background: #f6ecd8;
+}
+
+/* RIGHT: mirror image */
+.book-frame .book-page-stack--right span {
+  border-right: 1px solid #d6c5a3;
+  border-radius: 0 10px 10px 0;
+}
+
+.book-frame .book-page-stack--right span:nth-child(1) {
+  left: 4px;
+  top: 2px;
+  bottom: 2px;
+  z-index: 4;
+}
+
+.book-frame .book-page-stack--right span:nth-child(2) {
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  z-index: 3;
+  background: #f6ecd8;
+}
+
+.book-frame .book-page-stack--right span:nth-child(3) {
+  left: 12px;
+  top: 6px;
+  bottom: 6px;
+  z-index: 2;
+}
+
+.book-frame .book-page-stack--right span:nth-child(4) {
+  left: 16px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 1;
+  background: #f6ecd8;
+}
+
+/* =========================================================
+   BOOKMARKS: tighter spacing
+========================================================= */
+
+.book-frame .bookmarks {
+  gap: 52px;
+  /* was 18px */
+  top: 70px;
+  /* start a little higher so the column feels balanced */
+}
+
+.bookmark {
+  height: 84px;
+  /* slightly shorter; "Life Outside" still fits */
+}
+/* =========================================================
+   CURVED CURRENT PAGES (outer corners only)
+========================================================= */
+
+.book-frame:not(.book-frame--mobile) .stf__item:nth-child(odd) {
+  border-radius: 14px 0 0 14px;
+  /* left page: round the outer-left corners */
+}
+
+.book-frame:not(.book-frame--mobile) .stf__item:nth-child(even) {
+  border-radius: 0 14px 14px 0;
+  /* right page: round the outer-right corners */
+}
+
+.book-frame--mobile .stf__item {
+  border-radius: 14px;
+}
+
+/* make sure the content inside is clipped to the same curve */
+.book-frame .flip-leaf,
+.book-frame .spread__page {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* =========================================================
+   BOOKMARK SPACING (single place to tune)
+========================================================= */
+
+/* BOOKMARK SPACING */
+.book-frame {
+  --bookmark-gap: 36px;
+}
+
+.book-frame .bookmarks {
+  gap: var(--bookmark-gap) !important;
+  top: 70px;
+}
+
+/* More space only on LEFT */
+.book-frame .bookmarks--left {
+  gap: 65px !important;
+}
+
+/* RIGHT stays unchanged */
+.book-frame .bookmarks--right {
+  gap: 36px !important;
+}
+/* Main name */
+.book-cover__content h1 {
+  font-family: 'Allura', cursive;
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 400;
+  color: #fff8f7;
+  text-shadow: 0 2px 5px rgba(135, 65, 91, 0.12);
+  letter-spacing: 1px;
+}
+
+/* WHO IS SHE decoration */
+.cover-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 35px;
+  margin-bottom: 45px;
+}
+
+.cover-subtitle p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #805365;
+  margin: 0;
+}
+
+.subtitle-flower {
+  color: #b76e89;
+  font-size: 19px;
+}
+
+/* Open me button */
+.book-cover__hint {
+  font-family: 'Allura', cursive;
+  font-size: 25px;
+  color: #fff8f7;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 40px;
+  padding: 8px 25px;
+  background: rgba(255, 255, 255, 0.10);
+  transition: all 0.3s ease;
+}
+
+.book-cover__hint:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Floral SVG border */
+.book-cover__floral-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep content above floral border */
+.book-cover__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* =====================================
+   FRONT COVER: CENTERED COMPOSITION
+===================================== */
+
+.book-cover--front .book-cover__content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 30px 12%;
+  transform: translateY(35px);
+}
+
+/* NAME */
+
+.book-cover--front .book-cover__content h1 {
+  font-family: 'Allura', cursive;
+
+  font-size: clamp(3.8rem, 7vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1;
+
+  color: #fffaf8;
+
+  margin: 0;
+
+  text-align: center;
+  white-space: nowrap;
+
+  text-shadow: 0 2px 8px rgba(126, 47, 77, 0.13);
+}
+
+/* TAGLINE */
+
+.cover-subtitle {
+  font-family: 'Nunito', serif;
+
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-style: italic;
+  font-weight: 500;
+
+  letter-spacing: 1.2px;
+
+  color: #fffaf8;
+
+  margin-top: 20px;
+  margin-bottom: 32px;
+
+  text-align: center;
+}
+
+/* OPEN ME BUTTON */
+
+.book-cover--front .book-cover__hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  font-family: 'Allura', cursive;
+  font-size: 1.8rem;
+
+  color: #fffaf8;
+
+  padding: 7px 30px 9px;
+
+  min-width: 175px;
+
+  border: 1px solid rgba(255, 250, 248, 0.75);
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.09);
+
+  box-shadow: 0 3px 12px rgba(142, 69, 99, 0.07);
+
+  transition: all 0.3s ease;
+}
+
+/* ARROW */
+
+.hint-arrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+
+  transition: transform 0.3s ease;
+}
+
+/* HOVER */
+
+.book-cover--front:hover .book-cover__hint {
+  background: rgba(255, 255, 255, 0.19);
+  border-color: #fffaf8;
+  transform: translateY(-3px);
+}
+
+.book-cover--front:hover .hint-arrow {
+  transform: translateX(5px);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .book-cover--front .book-cover__content {
+    padding: 25px 8%;
+  }
+
+  .book-cover--front .book-cover__content h1 {
+    font-size: clamp(3rem, 12vw, 4.3rem);
+  }
+
+  .cover-subtitle {
+    font-size: 1.15rem;
+    margin-top: 17px;
+    margin-bottom: 27px;
+  }
+
+  .book-cover--front .book-cover__hint {
+    font-size: 1.55rem;
+    min-width: 155px;
+  }
+}
+.cover-name-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+}
+
+.cover-name-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+}
+
+.cover-name-wrap h1 {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.book-cover--front .book-cover__content h1 {
+  text-decoration: underline;
+  text-decoration-color: #fffaf8;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 224, 235, 0.75) 35%,
+      rgba(255, 192, 213, 0.8) 70%,
+      #fce4ec 100%);
+  backdrop-filter: blur(15px);
+}
+
+.loader-flower {
+  font-size: 85px;
+  filter: drop-shadow(0 8px 18px rgba(220, 100, 145, 0.25));
+  transform-origin: center;
+}
+
+/* RESTORE SINGLE-PAGE MOBILE BOOK */
+
+@media (max-width: 768px) {
+  .book-open-scene {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: visible;
+  }
+
+  .book-frame--mobile {
+    width: auto;
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  .book-frame--mobile .portfolio-flipbook {
+    margin: 0 auto;
+  }
+
+  .book-frame--mobile .flip-leaf,
+  .book-frame--mobile .spread__page {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .book-frame--mobile .bookmarks,
+  .book-frame--mobile .book-page-stack,
+  .book-frame--mobile .book-inner-shadow {
+    display: none;
+  }
+}
+/* =========================================
+   MOBILE DESK: CLEAN PINK SCRAPBOOK
+========================================= */
+
+@media (max-width: 600px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .app-root {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .desk-scene {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Hide ALL original desk doodles */
+  .desk-scene>.doodle-note,
+  .desk-scene>.doodle-star,
+  .desk-scene>.doodle-sparkle,
+  .desk-scene>.doodle-flower,
+  .desk-scene>.doodle-heart,
+  .desk-scene>.doodle-plane,
+  .desk-scene>.doodle-music,
+  .desk-scene>.doodle-smiley,
+  .desk-scene>.doodle-circle,
+  .desk-scene>.doodle-underline {
+    display: none !important;
+  }
+
+  /* Hide all stationery and stickers */
+  .desk-scene>.sticker-object,
+  .desk-scene>.desk-polaroid {
+    display: none !important;
+  }
+
+  /* Keep the book as the main focus */
+  .book-cover {
+    position: relative;
+    z-index: 3;
+    width: min(82vw, 360px);
+    height: min(70dvh, 620px);
+    flex-shrink: 0;
+  }
+
+  /* Stars stay BEHIND the book */
+  .mobile-star-field {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+.mobile-star-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background-image: url(./assets/desk-sticker-pattern.svg);
+  background-repeat: repeat;
+  background-size: 180px 170px;
+  opacity: 0.9;
+}
+
+  /* Compact jukebox at bottom */
+    .jukebox {
+      position: fixed;
+      z-index: 50;
+      width: 76px;
+      right: 8px;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      padding: 7px 5px;
+      gap: 4px;
+      border-radius: 12px;
+    }
+
+  .jukebox__body {
+    width: 48px;
+    height: 46px;
+  }
+
+  .jukebox__vinyl {
+    width: 42px;
+    height: 42px;
+  }
+
+  .jukebox__label {
+    font-size: 8px;
+    white-space: nowrap;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .mobile-desktop-note {
+    position: absolute;
+    bottom: 30px;
+    left: 45%;
+    transform: translateX(-50%);
+    z-index: 5;
+    width: max-content;
+    color: #f8d77b;
+    font-family: var(--font-hand);
+    font-size: 20px;
+    font-style: italic;
+    text-align: center;
+    pointer-events: none;
+  }
+}
+
+/* =========================================
+   MOBILE INTRO PAGE: FIT WITHOUT SCROLL
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page--intro-right {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+
+    padding: 22px 17px 14px;
+    gap: 8px;
+  }
+
+  /* Heading */
+  .page--intro-right .page-title {
+    font-size: 1.55rem;
+    line-height: 1.1;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+  }
+
+  /* Bio paragraphs */
+  .page--intro-right .about-text {
+    flex-shrink: 0;
+  }
+
+  .page--intro-right .about-text p {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    margin: 0 0 5px;
+    margin-bottom: 15px;
+  }
+
+  /* Education card */
+  .page--intro-right .education-sticker {
+    width: 100%;
+    margin: 3px auto 0;
+    padding: 9px 12px 7px;
+    flex-shrink: 0;
+    margin-top: 15px;
+  }
+
+  .page--intro-right .education-sticker__header {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    gap: 5px;
+  }
+
+  .page--intro-right .education-sticker__pin {
+    font-size: 14px;
+  }
+
+  .page--intro-right .education-entry {
+    padding: 4px 0;
+  }
+
+  .page--intro-right .education-entry h4 {
+    font-size: 0.7rem;
+    line-height: 1.15;
+  }
+
+  .page--intro-right .education-entry__duration {
+    font-size: 0.72rem !important;
+  }
+
+  .page--intro-right .education-entry p {
+    font-size: 0.62rem;
+    line-height: 1.15;
+  }
+
+  .page--intro-right .education-entry__score {
+    font-size: 0.64rem !important;
+  }
+
+  /* Small decorative star */
+  .page--intro-right>.doodle-star {
+    font-size: 17px;
+    z-index: 4;
+  }
+
+  /* Arrow */
+  .page--intro-right>.doodle-arrow {
+    transform: scale(0.8);
+    transform-origin: top right;
+  }
+}
+
+/* =========================================
+   MOBILE EXPERIENCE: TWO COMPACT CARDS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page--list {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 10px;
+    gap: 0;
+  }
+
+  .page--list .card-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  /* Compact scrapbook cards */
+  .page--list .paper-card {
+    padding: 9px 11px;
+    box-shadow: 0 4px 9px var(--shadow);
+  }
+
+  /* Company name */
+  .page--list .exp-card__head {
+    gap: 5px;
+  }
+
+  .page--list .exp-card__head h4 {
+    font-size: 1.25rem;
+  }
+
+  .page--list .exp-card__duration {
+    font-size: 0.68rem;
+  }
+
+  /* Job role */
+  .page--list .exp-card__role {
+    font-size: 0.75rem;
+    line-height: 1.25;
+    margin: 2px 0 5px;
+  }
+
+  /* Full bullet descriptions, with tighter spacing */
+  .page--list .paper-card ul {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    padding-left: 15px;
+  }
+
+  .page--list .paper-card li {
+    margin-bottom: 2px;
+  }
+
+  /* Handwritten notes */
+  .page--list .handwritten-note {
+    font-size: 0.9rem;
+    margin-top: 5px;
+  }
+}
+@media (max-width: 600px) {
+  .page--list .card-stack {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .page--list .paper-card {
+    padding: 13px 12px;
+  }
+
+  .page--list .paper-card ul {
+    font-size: 0.76rem;
+    line-height: 1.38;
+  }
+
+  .page--list .exp-card__head h4 {
+    font-size: 1.35rem;
+  }
+}
+
+/* =========================================
+   MOBILE SKILLS PAGE
+========================================= */
+
+/* MOBILE SKILLS: TWO-COLUMN SCRAPBOOK */
+@media (max-width: 600px) {
+
+  .page--techstack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 20px;
+    padding: 24px 16px;
+    overflow: hidden;
+  }
+
+  .page--techstack .tech-category {
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* Tools gets a full row */
+  .page--techstack .tech-category:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .page--techstack .tech-category__label {
+    font-size: 1.05rem;
+    line-height: 1.15;
+    margin: 0 0 9px;
+  }
+
+  .page--techstack .sticker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .page--techstack .sticker {
+    font-size: 0.72rem;
+    padding: 7px 10px;
+  }
+}
+/* =========================================
+   MOBILE PROJECTS: TWO CARDS PER PAGE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page--project-notes {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 15px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Project heading */
+  .project-notes-heading {
+    height: 42px;
+    min-height: 42px;
+    flex-shrink: 0;
+  }
+
+  .project-notes-heading h2 {
+    font-size: 1.65rem;
+  }
+
+  .project-notes-heading__small {
+    font-size: 0.95rem;
+  }
+
+  /* Two project cards */
+  .project-notes-list {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .project-note {
+    min-height: 0;
+      height: 100%;
+      padding: 10px 11px 8px;
+      overflow: hidden;
+    
+      display: flex;
+      flex-direction: column;
+  }
+
+  /* Project screenshots */
+  .project-note__image-wrap {
+    height: 76px;
+    min-height: 76px;
+    margin-bottom: 7px;
+    padding: 3px;
+  }
+
+  /* Title and date */
+  .project-note__header {
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .project-note__header h3 {
+    font-size: 1.15rem;
+    line-height: 1.1;
+  }
+
+  .project-note__date {
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  /* Description */
+  .project-note__description {
+    font-size: 0.68rem;
+    line-height: 1.3;
+    margin: 3px 0 6px;
+  }
+
+  /* Technology stickers */
+  .project-note__tech {
+    display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: auto;
+      margin-bottom: 4px;
+      flex-shrink: 1;
+  }
+
+    .project-note__tech .sticker {
+      font-size: 0.49rem;
+      padding: 3px 6px;
+      line-height: 1.1;
+    }
+
+  /* Footer links */
+  .project-note__footer {
+    min-height: 18px;
+    gap: 4px;
+  }
+
+  .project-note__links a {
+    font-size: 0.55rem;
+    padding: 4px 7px;
+  }
+
+  .project-note__annotation {
+    font-size: 0.65rem;
+  }
+
+  .projects-end-note {
+    display: none;
+  }
+}
+/* =========================================
+   MOBILE ACHIEVEMENTS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page--achievements {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    padding: 14px 12px;
+  }
+
+  .page--achievements .achievement-grid {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding: 10px 5px 5px;
+  }
+
+  .page--achievements .achievement-card {
+    min-width: 0;
+    min-height: 0;
+    padding: 17px 10px 10px;
+    overflow: hidden;
+  }
+
+  .page--achievements .achievement-card__tag {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .page--achievements .achievement-card p {
+    font-size: 0.68rem;
+    line-height: 1.35;
+  }
+
+  .page--achievements .achievement-card__tape {
+    width: 48px;
+    height: 14px;
+    top: -7px;
+  }
+}
+
+/* =========================================
+   MOBILE: LIFE OUTSIDE / HOBBIES
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page--extracurricular {
+    height: 100%;
+    min-height: 0;
+    padding: 15px 12px;
+    overflow: hidden;
+  }
+
+  .page--extracurricular .diary-page {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Heading */
+  .page--extracurricular .diary-heading {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+  }
+
+  .page--extracurricular .diary-heading__tiny {
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+  }
+
+  .page--extracurricular .diary-heading h2 {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    gap: 5px;
+  }
+
+  .page--extracurricular .diary-heading h2 span {
+    font-size: 1.1rem;
+  }
+
+  .page--extracurricular .diary-heading__line {
+    margin-top: 7px;
+  }
+
+  /* Four cards in two columns */
+  .page--extracurricular .diary-grid {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 13px 11px;
+    padding: 5px 5px 14px;
+  }
+
+  /* Individual cards */
+  .page--extracurricular .diary-card {
+    min-height: 0;
+    padding: 14px 10px 10px;
+    overflow: hidden;
+  }
+
+  .page--extracurricular .diary-card__emoji {
+    width: 34px;
+    height: 34px;
+    font-size: 1.55rem;
+    margin-bottom: 3px;
+  }
+
+  .page--extracurricular .diary-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+
+  .page--extracurricular .diary-card p {
+    font-size: 0.68rem;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+
+  .page--extracurricular .diary-card__note {
+    font-size: 0.65rem;
+    margin-top: 6px;
+  }
+
+  .page--extracurricular .diary-card__number {
+    font-size: 0.72rem;
+    top: 7px;
+    right: 8px;
+  }
+
+  .page--extracurricular .diary-card__tape {
+    width: 48px;
+    height: 13px;
+    top: -6px;
+  }
+
+  /* Footer */
+  .page--extracurricular .diary-footer {
+    position: relative;
+    flex-shrink: 0;
+    bottom: auto;
+    right: auto;
+    align-self: flex-end;
+    margin-top: 2px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .page--intro-left .polaroid-wrap {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    margin: 12px auto 0;
+    padding: 0;
+    display: block;
+  }
+
+  .page--intro-left .polaroid-wrap>.polaroid {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(250px, 78%) !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) rotate(-4deg) !important;
+    z-index: 2;
+  }
+
+  /* Larger handwritten notes */
+  .page--intro-left .polaroid-wrap>.doodle-note:first-child {
+    font-size: 1.2rem !important;
+  }
+
+  .page--intro-left .polaroid-wrap>.doodle-note:nth-of-type(3) {
+    font-size: 1.2rem !important;
+  }
+
+  .page--intro-left .doodle-smiley {
+    font-size: 34px !important;
+  }
+}
+
+
+
+@media (max-width: 600px) {
+  .nav-bar {
+    width: fit-content;
+    max-width: calc(100vw - 120px);
+    min-width: unset;
+
+    margin: 10px 100px 0 auto;
+
+    padding: 5px 9px;
+    gap: 7px;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .nav-close {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
 }

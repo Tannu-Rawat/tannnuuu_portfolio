@@ -43,6 +43,7 @@ education: [
     linkedin: 'https://www.linkedin.com/in/tannu-rawat-782757278/',
     github: 'https://github.com/Tannu-Rawat',
     codolio: 'https://codolio.com/profile/Tannu32',
+    resume: 'https://drive.google.com/file/d/1hhCYiZK4bnfEhTnTzD3OETSDe04-FHNy/view?usp=sharing',
   },
 
   // Drop an mp3 in src/assets/audio/ and point to it here.

@@ -350,27 +350,33 @@ export function ContactRight({ profile }) {
   const links = [
     {
       label: 'Email',
-      value: contact.email,
+      value: 'myyy emaillll',
       href: `mailto:${contact.email}`,
     },
 
     {
       label: 'LinkedIn',
-      value: contact.linkedin,
+      value: 'myyy linkedinnn',
       href: contact.linkedin,
     },
 
     {
       label: 'GitHub',
-      value: contact.github,
+      value: 'myyy gittthubbb',
       href: contact.github,
     },
 
     {
       label: 'Codolio',
-      value: contact.codolio,
+      value: 'myyyy codoliooo',
       href: contact.codolio,
     },
+
+   {
+  label: 'Resume',
+  value: 'myyy resumeee',
+  href: contact.resume,
+}
   ];
 
 
